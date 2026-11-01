@@ -1,5 +1,6 @@
 schtasks /Delete /TN '\star2000\BingWallpaper' /F
-Remove-Item "$env:ALLUSERSPROFILE\BingWallpaper.vbs" -Force
+Remove-Item "$env:ALLUSERSPROFILE\BingWallpaper.ps1" -Force -ErrorAction SilentlyContinue
+Remove-Item "$env:ALLUSERSPROFILE\BingWallpaper.vbs" -Force -ErrorAction SilentlyContinue
 
 # set wallpaper to default
 $Wallpaper = "$env:SystemRoot\Web\Wallpaper\Windows\img0.jpg"

@@ -32,11 +32,14 @@ if ($Path) {
 }
 Remove-Item $Wallpaper -Force
 
-# Update link
-if (Test-Path "$env:ALLUSERSPROFILE\BingWallpaper.vbs") {
+# Update launcher
+$Launcher = "$env:ALLUSERSPROFILE\BingWallpaper.ps1"
+if (Test-Path $Launcher) {
     @'
-CreateObject("WScript.Shell").Run "powershell -NoProfile -NonInteractive ""[Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor 3072; (New-Object Net.WebClient).DownloadString('https://cdn.jsdelivr.net/gh/star2000/BingWallpaper@master/wallup.ps1') | iex""",0
-'@ > "$env:ALLUSERSPROFILE\BingWallpaper.vbs"
+$ErrorActionPreference = 'Stop'
+[Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor 3072
+(New-Object Net.WebClient).DownloadString('https://cdn.jsdelivr.net/gh/star2000/BingWallpaper@master/wallup.ps1') | iex
+'@ | Set-Content -Path $Launcher -Encoding ASCII
 }
 
 # Count
